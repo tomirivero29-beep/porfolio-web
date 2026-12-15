@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porfolio Tomás Rivero</title>
+<meta name="claude:search" content="Prototipo de porfolio web de un estudiante de Diseño Industrial. Abre con tarjetas de proyectos que flotan y reaccionan al mouse, tiene un visor 3D con despiece, tiene una sección de su marca de impresión 3D, trabajos con renders filtrables por categoría que se abren como casos de estudio con galería, una línea de tiempo de la carrera y contacto. Estética monocromática y geométrica, con mucho blanco y un acento naranja. Es un sitio personal tipo portfolio o book de diseñador.">
+<meta name="description" content="Porfolio de Tomás Rivero De Vincenzi, estudiante avanzado de Diseño Industrial (FAPyD, UNR). Mobiliario, repuestos, procesos industriales e impresión 3D.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tomás Rivero De Vincenzi · Diseño industrial">
+<meta property="og:description" content="Diseño industrial pensado para fabricarse. Proyectos, impresión 3D y CV.">
+<meta property="og:url" content="https://tomasrivero-di.netlify.app/">
+<meta property="og:image" content="https://tomasrivero-di.netlify.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="artifact-thumbnail" href="og.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#121212,#f1f1ef);--mut:light-dark(#686868,#a3a3a0);--line:light-dark(#e4e4e2,#2a2a2b);--soft:light-dark(#f3f3f1,#18181a);--acc:#ff5a1f;--logo:none}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--logo:invert(1)}}:root[data-theme=dark]{--logo:invert(1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,Futura,"Century Gothic",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:300}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(40px,6vw,96px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{color:var(--mut);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;background:none;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:none}
+nav img{height:26px;width:auto;display:block;filter:var(--logo)}
+nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--mut)}nav ul a:hover{color:var(--ink)}
+@media(max-width:480px){nav ul li:nth-child(1),nav ul li:nth-child(4),nav ul li:nth-child(5){display:none}}
+</style>
+<nav><div class="in">
+  <a href="#inicio" aria-label="Inicio"><img src="data:image/png;base64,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" alt="RDI"></a>
+  <ul><li><a href="#taller">3D</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#rdi">RDI</a></li><li><a href="#recorrido">Recorrido</a></li><li><a href="#sobre">Sobre mí</a></li><li><a href="#contacto">Contacto</a></li><li><a href="cv.html">CV</a></li></ul>
+</div></nav>
+
+<style>
+#inicio{border-bottom:1px solid var(--line)}
+#inicio{padding:0;border-bottom:1px solid var(--line)}
+.hero{position:relative;height:min(100vh,880px);min-height:600px;overflow:hidden;background:var(--soft);perspective:1200px}
+.hero .copy{position:absolute;inset:0;display:grid;place-items:center;text-align:center;z-index:5;pointer-events:none;padding:0 16px}
+.hero h1{font-size:clamp(34px,5.4vw,72px);font-weight:300;max-width:15ch;margin:0 auto}
+.hero h1 .typed{border-right:2px solid var(--acc);padding-right:4px}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px;min-height:40px}
+.tags button{cursor:pointer;border:0;pointer-events:auto;min-height:36px;font:500 14px Inter,sans-serif;padding:6px 14px;border-radius:999px;background:var(--ink);color:var(--bg);opacity:0;transform:translateY(8px) rotate(-2deg);transition:.4s}
+.tags button.on{opacity:1;transform:none}
+.tags button:nth-child(2n).on{transform:rotate(2deg)}
+.tags button.on:hover{background:var(--acc);transform:translateY(-2px)}
+.tags button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.who{margin-top:18px;color:var(--mut);font-size:15px}
+.cards{position:absolute;inset:0}
+.fc{position:absolute;width:var(--w);aspect-ratio:3/4;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18);cursor:pointer;transition:box-shadow .3s;will-change:transform;animation:bob 7s ease-in-out infinite;animation-delay:var(--d);padding:0;border:0;background:var(--bg)}
+.fc img{width:100%;height:100%;object-fit:cover;display:block}
+.fc:hover,.fc:focus-visible{box-shadow:0 28px 60px rgba(0,0,0,.3);z-index:9;outline:none}
+.fc .lb{position:absolute;left:8px;right:8px;bottom:8px;background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);border-radius:8px;padding:6px 8px;font:500 12px Inter,sans-serif;opacity:0;transform:translateY(6px);transition:.25s;text-align:left}
+.fc:hover .lb,.fc:focus-visible .lb{opacity:1;transform:none}
+@keyframes bob{50%{translate:0 -10px}}
+.hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:6;background:var(--bg);padding:6px 14px;border-radius:999px;margin:0;white-space:nowrap;font-size:13px;color:var(--mut)}
+@media(max-width:700px){.fc{--w:84px!important}.hint{display:none}}
+</style>
+<header id="inicio"><div class="hero" id="hero">
+  <div class="cards" id="cards"></div>
+  <div class="copy"><div>
+    <h1>Diseño productos pensados para <span class="typed" id="typed">fabricarse.</span></h1>
+    <div class="tags" id="tags" role="group" aria-label="Ver trabajos por tema"><button type="button" data-t="modelado">modelado 3D</button><button type="button" data-t="produccion">producción</button><button type="button" data-t="repuestos">repuestos</button><button type="button" data-t="mobiliario">mobiliario</button><button type="button" data-t="impresion">impresión 3D</button></div>
+    <p class="who">Tomás Rivero De Vincenzi · Diseño Industrial · FAPyD UNR · Rosario</p>
+  </div></div>
+  <p class="hint">Mové el mouse y pasá por encima de las tarjetas</p>
+</div></header>
+
+<style>
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;margin-bottom:32px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mut);font:500 14px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:12px;border-radius:16px}
+.card:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.ph{aspect-ratio:4/3;border-radius:14px;background:var(--soft);display:grid;place-items:center;overflow:hidden;position:relative;transition:transform .35s}
+.feat .ph{aspect-ratio:4/5}
+.ph svg{width:46%;height:auto;stroke:var(--ink);fill:none;stroke-width:1.3;opacity:.75;transition:transform .5s}
+.card:hover .ph svg{transform:scale(1.06) rotate(-2deg)}
+.ph small{position:absolute;left:14px;bottom:12px;font-size:13px;color:var(--mut)}
+.ph .tag{position:absolute;left:14px;top:12px;font-size:13px;background:var(--bg);padding:3px 10px;border-radius:999px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .ph img{transform:scale(1.04)}
+.gal{margin:22px 0 30px}
+.gtrack{display:flex;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;border-radius:14px}
+.gtrack figure{flex:0 0 auto;width:min(520px,86%);margin:0;scroll-snap-align:start;background:var(--soft);border-radius:14px;overflow:hidden}
+.gtrack img{display:block;width:100%;height:auto}
+.gnav{display:flex;align-items:center;gap:12px;margin-top:10px}
+.gnav button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.card h3{font-size:22px;font-weight:500}
+.card p{margin:0;font-size:14px;color:var(--mut)}
+.card .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.card .meta span:first-child{color:var(--acc);font-weight:600}
+.note{font-size:13px;color:var(--mut);margin-top:28px}
+.fbar[hidden]{display:none!important}
+.fbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 20px;font-size:15px}
+.fbar span b{color:var(--acc);font-weight:600}
+.fbar button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.rv{opacity:0;transform:translateY(36px) scale(.98);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.big .w{opacity:.15;transition:opacity .4s}.big .w.on{opacity:1}
+@media(max-width:820px){.feat{grid-template-columns:minmax(0,1fr)}.feat .ph{aspect-ratio:4/3}}
+</style>
+
+<style>
+.acc{border-top:1px solid var(--line)}
+.acc:last-of-type{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;gap:16px;padding:22px 0;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:8px}
+.acc-t b{display:block;font:400 clamp(24px,3.4vw,40px)/1.1 Jost,sans-serif;margin:4px 0}
+.acc-n{font-size:13px;font-weight:600;color:var(--acc)}
+.acc-d{font-size:14px;color:var(--mut)}
+.acc-th{display:flex}
+.acc-th img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:3px solid var(--bg);margin-left:-18px;box-shadow:0 6px 16px rgba(0,0,0,.12);transition:transform .3s}
+.acc summary:hover .acc-th img{transform:translateY(-4px) rotate(-3deg)}
+.acc summary:hover .acc-th img:nth-child(2n){transform:translateY(-4px) rotate(3deg)}
+.acc-i{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);position:relative}
+.acc-i::before,.acc-i::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;background:var(--ink);transform:translate(-50%,-50%);transition:transform .3s}
+.acc-i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.acc[open] .acc-i{background:var(--ink)}.acc[open] .acc-i::before,.acc[open] .acc-i::after{background:var(--bg)}
+.acc[open] .acc-i::after{transform:translate(-50%,-50%) rotate(0)}
+.acc-b{padding:6px 0 40px;animation:accin .5s ease}
+@keyframes accin{from{opacity:0;transform:translateY(-10px)}}
+.acc-h3{font:300 clamp(28px,3.4vw,40px)/1.1 Jost,sans-serif;margin:0}
+#rdi .rdi-top img{display:none}
+@media(max-width:600px){.acc summary{grid-template-columns:minmax(0,1fr) 44px}.acc-th{display:none}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.card{gap:8px}.card h3{font-size:16px;line-height:1.2}.card p{display:none}.card .meta{font-size:12px;gap:6px}.card .meta span:nth-child(n+3){display:none}
+.vw .v3{order:-1}.vw .lead{font-size:15px}
+#recorrido .tl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-left:0!important;border-top:1px solid color-mix(in srgb,var(--bg) 30%,var(--ink))!important;margin-left:0!important;gap:0}
+#recorrido .tl div{flex:0 0 72%;scroll-snap-align:start;padding:22px 18px 0 0!important}.tl div::before{top:-6px!important;left:0!important}
+.about .portrait{max-width:260px}.cols{gap:18px}}
+</style>
+<section id="taller" class="band" style="border-bottom:1px solid var(--line)"><div class="in"><div style="margin-bottom:24px"><span style="font-size:13px;font-weight:600;color:var(--acc)">Modelado 3D · girá y desarmá</span><h2 style="margin-top:6px">RONDA, pieza por pieza</h2></div><div class="vw">
+  <div>
+    
+    
+    <p class="lead" style="margin-top:12px">El modelo real del fogonero portátil. Girálo arrastrando, acercate con la rueda o pellizcando, y usá el deslizador para desarmarlo: base, fondo y tres paredes de chapa que se encastran sin herramientas.</p>
+    <div class="specs3"><div><b>Chapa SAE 1010</b><span>Material</span></div><div><b>2 mm</b><span>Espesor</span></div><div><b>RTA</b><span>Encastrado, sin tornillos</span></div></div>
+    <div class="ctl" role="group" aria-label="Opciones del visor">
+      <button type="button" id="b-rot" aria-pressed="true">Giro automático</button>
+      <button type="button" id="b-wire" aria-pressed="false">Ver malla</button>
+      <button type="button" id="b-reset">Centrar</button>
+      <button type="button" id="b-case">Ver el caso</button>
+    </div>
+  </div>
+  <div class="v3"><div class="stage3d" id="stage"><span class="badge" id="badge">RONDA · vista 3D</span><div class="load" id="load">Cargando modelo 3D…</div></div><div style="margin-top:10px"><label for="ex" style="font-size:14px;color:var(--mut)">Armado ↔ Despiece</label><input id="ex" type="range" min="0" max="100" value="0"></div></div>
+</div></div></section>
+<section id="trabajos" class="band"><div class="in">
+  <div class="sec-h" style="margin-bottom:24px"><div><h2>Trabajos</h2><p class="lead" style="margin:10px 0 0">Elegí qué querés ver: tocá un bloque para desplegarlo.</p></div></div>
+  <div id="feat" hidden></div>
+  <details class="acc" id="fac">
+    <summary><div class="acc-t"><span class="acc-n">Facultad</span><b>Trabajos de la carrera</b><span class="acc-d" id="fac-d">Mobiliario, producto, procesos industriales y modelado 3D</span></div><div class="acc-th" id="fac-th"></div><i class="acc-i" aria-hidden="true"></i></summary>
+    <div class="acc-b">
+      <div class="filters" id="filters" role="group" aria-label="Filtrar por categoría" style="margin-bottom:20px"></div>
+      <div class="fbar" id="fbar" hidden><span id="flab"></span><button type="button" id="fall">Ver todos</button></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </details>
+  <details class="acc" id="rdi">
+    <summary><div class="acc-t"><span class="acc-n">Fuera de la facultad</span><b>RDI · encargos e impresión 3D</b><span class="acc-d">Repuestos, piezas a medida y trabajos para clientes</span></div><div class="acc-th"><img src="./buje-card.jpg" alt=""><img src="./rdi-garmin.jpg" alt=""><img src="./tapon-card.jpg" alt=""></div><i class="acc-i" aria-hidden="true"></i></summary>
+    <div class="acc-b">
+      <div class="grid" id="rdi-cards" style="margin-bottom:36px"></div>
+
+  <div class="rdi-top">
+    <div>
+      <img src="data:image/png;base64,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" alt="RDI">
+      <h3 class="acc-h3">Impresión 3D por encargo</h3>
+      <p class="lead" style="margin-top:12px">Mi marca propia. Diseño, modelo e imprimo piezas por encargo: repuestos que ya no se consiguen, piezas técnicas a medida y series personalizadas para comercios y escuelas. Es donde más aprendí sobre materiales, parámetros de impresión y cómo pasar de un problema real a una pieza que funciona.</p>
+    </div>
+    <div>
+      <p style="margin:0;font-size:15px">Imprimo con una <b style="font-weight:500">Creality K2</b>. Materiales con los que trabajo:</p>
+      <div class="mats"><span>PLA</span><span>ABS</span><span>TPU flexible</span><span>Nylon 6</span><span>ABS con fibra de vidrio</span></div>
+    </div>
+  </div>
+  <div class="steps4">
+    <div><b>Relevar</b><span>Medir la pieza original o el problema en el lugar.</span></div>
+    <div><b>Modelar</b><span>SolidWorks o Fusion 360, render para validar.</span></div>
+    <div><b>Ajustar</b><span>Elegir material y calibrar temperatura, velocidad y ventilación.</span></div>
+    <div><b>Probar</b><span>Imprimir, testear en uso real y corregir.</span></div>
+  </div>
+  <div class="rgal" id="rgal">
+    <figure><img src="./rdi-garmin.jpg" alt="Presilla para reloj Garmin" loading="lazy"><figcaption><b>Presilla para reloj Garmin</b><span>Restauración de una pieza rota: modelado, render y reimpresión en TPU, flexible como la malla.</span></figcaption></figure>
+    <figure><img src="./rdi-abs.jpg" alt="Pieza en ABS con parámetros ajustados" loading="lazy"><figcaption><b>Ajuste de parámetros en ABS</b><span>Cámara a 55 °C, 120 mm/s y sin ventilación para que la pieza no se deforme.</span></figcaption></figure>
+    <figure><img src="./rdi-cables.jpg" alt="Porta cables impreso en 3D" loading="lazy"><figcaption><b>Porta cables</b><span>Pieza funcional para @factory_eventos2019.</span></figcaption></figure>
+    <figure><img src="./rdi-shoes.jpg" alt="Llaveros con forma de zapatilla" loading="lazy"><figcaption><b>Llaveros para @urbanshoes.fym</b><span>Zapatillas en dos colores con el nombre de la marca en relieve.</span></figcaption></figure>
+    <figure><img src="./rdi-ism.jpg" alt="Escudos ISM impresos en 3D" loading="lazy"><figcaption><b>Escudos ISM</b><span>Escudo institucional multicolor en relieve, en dos tamaños.</span></figcaption></figure>
+  </div>
+  <div class="rnav"><button type="button" data-d="-1" aria-label="Anterior">‹</button><button type="button" data-d="1" aria-label="Siguiente">›</button></div>
+  <h3 style="font-size:22px;margin-bottom:14px">Otros encargos</h3>
+  <div class="more">
+    <div><b>Indicadores de lápiz con nombre</b><span>Pedido de unos 200 para una escuela.</span></div>
+    <div><b>Llaveros personalizados</b><span>Día de la Familia para una escuela y Pantera Pesca, en varios colores.</span></div>
+    <div><b>Abrelatas tipo llavero</b><span>Con forma de boquita, para una cosmética.</span></div>
+    <div><b>Portacelulares plegables</b><span>Tipo llavero, con texto personalizado en relieve.</span></div>
+    <div><b>Canasta de skimmer</b><span>Modelada en SolidWorks para imprimir en nylon 6, con manija desmontable.</span></div>
+  </div>
+
+    </div>
+  </details>
+
+</div></section>
+
+<style>
+
+.vw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
+.stage3d{position:relative;aspect-ratio:1/1;border-radius:20px;background:radial-gradient(circle at 50% 40%,var(--bg),var(--soft) 70%);overflow:hidden;touch-action:none}
+.stage3d canvas{display:block;width:100%;height:100%;cursor:grab}
+.stage3d canvas:active{cursor:grabbing}
+.stage3d .badge{position:absolute;left:14px;top:14px;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.stage3d .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:14px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ctl button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.specs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border-radius:14px;overflow:hidden;margin-top:22px}
+.specs3 div{background:var(--bg);padding:12px 14px}
+.specs3 b{display:block;font:500 18px Jost,sans-serif}
+.specs3 span{font-size:13px;color:var(--mut)}
+#ex{width:100%;accent-color:var(--acc);height:44px}
+@media(max-width:820px){.vw{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+
+<style>
+
+.rdi-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:end}
+.rdi-top img{height:44px;width:auto;filter:var(--logo);display:block;margin-bottom:18px}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border-radius:14px;overflow:hidden;margin:36px 0}
+.steps4 div{background:var(--bg);padding:16px}
+.steps4 b{display:block;font:500 16px Jost,sans-serif;margin-bottom:4px}
+.steps4 span{font-size:14px;color:var(--mut)}
+.mats{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.mats span{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;font-size:14px}
+.rgal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.rgal figure{flex:0 0 auto;width:min(270px,72vw);margin:0;scroll-snap-align:start;background:var(--bg);border-radius:16px;overflow:hidden}
+.rgal img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.rgal figcaption{padding:12px 14px 16px}
+.rgal b{display:block;font:500 17px/1.2 Jost,sans-serif;margin-bottom:4px}
+.rgal span{font-size:14px;color:var(--mut)}
+.rgal button{all:unset;cursor:pointer;color:var(--acc);font-size:14px;font-weight:500;margin-top:6px;display:inline-block}
+.rnav{display:flex;gap:10px;margin:8px 0 36px}
+.rnav button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.more{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.more div{background:var(--bg);border-radius:14px;padding:14px 16px;font-size:15px}
+.more b{display:block;font-weight:500;margin-bottom:2px}
+.more span{color:var(--mut);font-size:14px}
+@media(max-width:820px){.rdi-top{grid-template-columns:minmax(0,1fr)}.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+
+<style>
+#recorrido{background:var(--ink);color:var(--bg)}
+#recorrido .lead{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:44px;border-top:1px solid color-mix(in srgb,var(--bg) 30%,var(--ink))}
+.tl div{padding:22px 18px 0 0;position:relative}
+.tl div::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--ink);border:1.5px solid var(--bg)}
+.tl div.now::before{background:var(--acc);border-color:var(--acc)}
+.tl b{font:300 34px Jost,sans-serif;display:block;margin-bottom:8px}
+.tl p{margin:0;font-size:14px;color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+@media(max-width:820px){.tl{grid-template-columns:minmax(0,1fr);border-top:0;border-left:1px solid color-mix(in srgb,var(--bg) 30%,var(--ink));margin-left:6px}.tl div{padding:0 0 26px 24px}.tl div::before{top:10px;left:-6px}}
+</style>
+<section id="recorrido" class="band"><div class="in">
+  <h2>Recorrido</h2>
+  <p class="lead" style="margin-top:12px">Licenciatura en Diseño Industrial · Facultad de Arquitectura, Planeamiento y Diseño, Universidad Nacional de Rosario.</p>
+  <div class="tl" id="tl"></div>
+</div></section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+.portrait{aspect-ratio:4/5;border-radius:18px;background:#fff;margin:0;position:relative;overflow:hidden}.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}.portrait .bn{transition:opacity .5s}.portrait:hover .bn{opacity:0}
+.about p.big{font:300 clamp(22px,2.4vw,28px)/1.35 Jost,sans-serif;margin:16px 0 26px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;border-top:1px solid var(--line);padding-top:24px}
+.cols h3{font:500 15px Inter,sans-serif;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}.portrait{aspect-ratio:4/5;max-width:420px}.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="sobre" class="band"><div class="in about">
+  <figure class="portrait"><img src="./yo.jpg" alt="Tomás Rivero De Vincenzi"><img class="bn" src="./yo-bn.jpg" alt=""></figure>
+  <div>
+    <h2>Sobre mí</h2>
+    <p class="big" id="bigq">Me gusta entender cómo están hechas las cosas y encontrar la forma de hacerlas mejor.</p>
+    <p class="lead">Estudio Diseño Industrial en la FAPyD (UNR) y me enfoco en el modelado 3D, el mobiliario, la creación de repuestos y la mejora de productos y procesos productivos. Con mi marca RDI diseño e imprimo piezas en 3D por encargo. En los trabajos en equipo suelo encargarme del modelado y de la parte técnica: cómo se fabrica, con qué materiales y qué forma lo resuelve mejor.</p>
+    <div class="cols">
+      <div><h3>Lo que me interesa</h3><div class="chips"><span>Mobiliario</span><span>Repuestos</span><span>Mejora de producción</span><span>Organización del espacio</span><span>Desarrollo de producto</span></div></div>
+      <div><h3>Herramientas</h3><div class="chips"><span>SolidWorks</span><span>Fusion 360</span><span>Illustrator</span><span>Canva</span><span>Impresión 3D FDM</span><span>Prototipado</span><span>Herramientas de IA</span></div><p class="note" style="margin-top:12px">Me adapto rápido a otros programas de modelado 3D.</p></div>
+    </div>
+    
+  </div>
+</div></section>
+
+<style>
+#contacto{border-top:1px solid var(--line)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+.contact h2{font-size:clamp(36px,6vw,72px)}
+.contact .mail{font:300 clamp(20px,2.6vw,30px) Jost,sans-serif;display:inline-block;margin-top:22px;text-decoration:none;border-bottom:1px solid var(--acc)}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+footer{padding:28px max(5vw,16px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+footer img{height:18px;filter:var(--logo)}
+@media(max-width:820px){.contact{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contacto" class="band"><div class="in contact">
+  <div>
+    <h2>¿Trabajamos juntos?</h2>
+    <a class="mail" href="mailto:tomirivero29@gmail.com">tomirivero29@gmail.com</a>
+  </div>
+  <div class="links">
+    <a class="btn" href="https://www.instagram.com/rivero_di/">Instagram @rivero_di</a>
+    <button class="btn" type="button" id="li">LinkedIn</button>
+    <a class="btn" href="cv.html">Ver CV</a>
+    <a class="btn fill" href="CV-Tomas-Rivero-De-Vincenzi.pdf" download>Descargar CV</a>
+  </div>
+</div></section>
+<footer><img src="data:image/png;base64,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" alt="RDI"><span>Tomás Rivero De Vincenzi · Diseño Industrial · Rosario</span></footer>
+
+<style>
+dialog{border:0;padding:0;width:min(980px,100% - 24px);max-height:calc(100% - 24px);border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,10,10,.55);backdrop-filter:blur(3px)}
+.dlg-top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.dlg-top button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.dlg-body{padding:clamp(18px,4vw,40px)}
+.dlg-body h2{margin:6px 0 10px}
+.dlg-body .ph{aspect-ratio:16/8;margin:22px 0 30px}.dlg-body .ph svg{width:20%}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2px;background:var(--line);border-radius:14px;overflow:hidden}
+.steps div{background:var(--bg);padding:18px}
+.steps b{display:block;font:500 15px Inter,sans-serif;margin-bottom:6px}
+.steps b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px}
+.steps p{margin:0;font-size:14px;color:var(--mut)}
+.steps .todo{font-style:italic}
+.cmp{position:relative;aspect-ratio:16/8;border-radius:14px;overflow:hidden;margin:26px 0 8px;user-select:none}
+.cmp>div{position:absolute;inset:0;display:grid;place-items:center;font:300 22px Jost,sans-serif}
+.cmp .a{background:var(--soft);color:var(--mut)}
+.cmp .b{background:var(--ink);color:var(--bg);clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .h{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--acc)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.sm{font-size:13px;color:var(--mut)}
+</style>
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <div class="dlg-top"><span class="sm" id="dlg-k"></span><button type="button" id="dlg-x" aria-label="Cerrar">×</button></div>
+  <div class="dlg-body" id="dlg-b"></div>
+</dialog>
+
+<script>
+{
+const ic={
+ malv:'<path d="M40 12 Q52 14 50 28 Q46 40 50 52 Q54 66 46 80 Q40 90 36 84 Q40 70 34 58 Q28 44 32 30 Q34 16 40 12 Z"/><ellipse cx="74" cy="76" rx="10" ry="6"/>',
+ horn:'<path d="M22 70 V48 Q22 22 50 22 Q78 22 78 48 V70 Z"/><path d="M40 70 V54 Q50 44 60 54 V70"/><path d="M62 26 V14 H70 V32"/>',
+ buje:'<circle cx="50" cy="50" r="34"/><circle cx="50" cy="50" r="14"/><path d="M50 16v10M50 74v10M16 50h10M74 50h10"/>',
+ ronda:'<path d="M20 70 L50 30 L80 70 Z"/><ellipse cx="50" cy="70" rx="30" ry="8"/><path d="M38 52 Q50 40 62 52"/>',
+ banq:'<path d="M28 26 Q50 20 72 26 L72 32 Q50 26 28 32 Z"/><path d="M34 32 L26 84M66 32 L74 84M30 64 Q50 70 70 64"/>',
+ patio:'<path d="M10 60 H90 M18 60 V80 M82 60 V80 M10 50 H90 M30 50 V30 H70 V50"/>',
+ yene:'<path d="M14 62 Q50 40 86 54 Q88 64 76 66 Q46 70 18 70 Q10 68 14 62 Z"/><path d="M30 60 Q50 52 70 56"/>',
+ midas:'<path d="M10 58 L80 58 L92 46 L30 46 L18 40 Z"/><path d="M14 66 Q50 74 88 64"/>',
+ rem:'<path d="M20 40 H70 Q80 40 80 50 V56 H20 Z"/><path d="M40 56 V80 M44 56 V80"/><path d="M60 40 Q62 28 72 28"/>',
+ pata:'<circle cx="26" cy="66" r="14"/><circle cx="76" cy="66" r="14"/><path d="M26 66 L46 40 H64 L76 66 M46 40 L40 30"/>',
+ mod:'<path d="M50 14 L84 32 V68 L50 86 L16 68 V32 Z"/><path d="M16 32 L50 50 L84 32 M50 50 V86"/>',
+ chul:'<path d="M24 34 H76 Q84 34 84 42 V66 H16 V42 Q16 34 24 34 Z"/><path d="M26 66 V84 M74 66 V84 M50 34 V20"/>',
+ aritz:'<path d="M30 20 V60 M30 60 Q30 76 44 76"/><path d="M62 20 V44 M54 20 V36 Q54 44 62 44 Q70 44 70 36 V20 M62 44 V82"/>',
+ tapon:'<rect x="28" y="40" width="44" height="22" rx="4"/><path d="M34 40 V32 H66 V40 M36 62 V70 H64 V62"/>',
+ caja:'<path d="M14 40 H86 V78 H14 Z M14 40 L24 28 H76 L86 40 M40 28 V22 H60 V28"/>'
+};
+const W=[{"id":"buje","t":"Buje para Reina Batata","y":2026,"c":"Producción y repuestos","k":"Encargo industrial","s":"Bujes para los rodillos de la cinta de lavado y clasificado de batatas.","feat":1,"g":5,"st":["Los bujes de los rodillos de la cinta de lavado y clasificado se desgastaban en uso.","Trabajo de campo en la planta, relevamiento de la pieza original y pruebas de materiales.","Rediseño con refuerzo de la pieza original.","Impresión en ABS con fibra de vidrio.","Encargo propio: relevamiento, diseño, pruebas y fabricación."]},
+ {"id":"ronda","t":"RONDA, fogonero portátil","y":2026,"c":"Producto","k":"Taller de Especialización I","s":"Fogonero RTA de chapa encastrada que se guarda en su propio bolso.","feat":1,"g":3,"team":"Augusto Tassi, Josefina Ruiz","st":["Un fogonero que se pueda llevar y armar sin herramientas.",null,"Base, fondo y tres paredes de chapa que se encastran (listo para armar), con un bolso propio para transportarlo. Probado con fuego real.","Chapa SAE 1010 de 2 mm, cortada y plegada; planos por pieza.",null]},
+ {"id":"horn","t":"El hornito, puesto móvil de empanadas","y":2026,"c":"Producto","k":"Taller de Especialización I","s":"Puesto de empanadas sobre una Zanella ZMAX 200 con la forma del horno de barro del Norte.","g":8,"st":["Entregar empanadas al paso, rápido y calientes, desde un vehículo chico.","Esquema sistémico y programa de diseño: traslado, armado, limpieza, elaboración, expendio, energía y normativas.","Cúpula redondeada con boca en arco y chimenea, en colores adobe y terracota. Adentro, horno convector eléctrico sobre heladera bajo mesada y bacha; el mostrador de empanadas se desliza hacia afuera para ganar espacio. Se pide y paga por atrás y se retira por adelante.","Renders y maqueta física a escala 1:5.","Trabajo individual."]},
+ {"id":"banq","t":"Banquetuamen","y":2024,"c":"Mobiliario","k":"Taller de Diseño II","s":"Banqueta de bar para quincho en madera de paraíso y contrachapado curvado.","feat":1,"g":3,"st":["Una banqueta para la barra del quincho, para adolescentes y adultos que acompañan al parrillero, con un estilo rústico que resalte la calidez de la madera.","Definición de prestaciones (respaldo y reposapiés), vistas acotadas y despiece en 8 componentes.","Patas curvas de paraíso unidas por uniones superiores e inferiores y un travesaño posterior; asiento de contrachapado curvado y reposapiés encastrado en las patas delanteras.","Tableros de paraíso de 2 pulgadas y listones de 2 x 2 cepillados; contrachapado curvado en prensa. Uniones con espigas hechas con fresadora, tarugos de 8 x 20 mm y cola vinílica; cantos fresados y barniz cristal.","Trabajo individual."]},
+ {"id":"patio","t":"Equipamiento urbano · Patio de la Madera","y":2025,"c":"Mobiliario","k":"Taller de Diseño III","s":"Sistema de mobiliario urbano para el descanso, la permanencia y el encuentro en el Patio de la Madera, Rosario.","g":5,"st":["Dar lugar al descanso, la permanencia y el encuentro en un espacio público abierto.","Búsqueda de referentes de arquitectura de formas curvas.","Una misma estructura curva que da sombra, en tres versiones: mesa con bancos, reposera y barra.","Estructura de caños estructurales y listones de madera.","Trabajo individual."]},
+ {"id":"yene","t":"Yene, deslizador de arena y su matriz de rotomoldeo","y":2025,"c":"Procesos industriales","k":"Tecnología II","s":"Juego de playa en HDPE rotomoldeado y la matriz de aluminio para fabricarlo.","g":8,"team":"Isabella Porporato, Josefina Ruiz","st":["Diseñar un juego de playa para fabricar por rotomoldeo y, después, la matriz para producirlo.","Primero, el deslizador, inspirado en la ballena franca austral: formas orgánicas sin caras planas, manijas con forma de ojo y nervaduras y agujeros pasantes como refuerzo. Después, la matricería para fabricarlo.","Matriz modular de aluminio fundido: dos mitades y varios insertos atornillados que generan cavidades y refuerzos, columnas internas tipo «almost kiss-off», paredes de 6 mm y ángulos de salida mayores a 3°.","HDPE color Chambray, unos 9 kg por pieza, rotomoldeado en una estructura triaxial (giro en X, Y y Z). 12 planos técnicos de la matriz.",null]},
+ {"id":"malv","t":"Inflable de pileta con forma de Argentina","y":2025,"c":"Procesos industriales","k":"Tecnología II","s":"Colchoneta inflable con forma de Argentina, con las Islas Malvinas como hielera.","g":6,"team":"Isabella Porporato, Josefina Ruiz","st":["Crear un inflable que represente al país, sus costumbres y los veranos argentinos.","Definición de formas, usos y gráfica; modelados de prueba respetando las curvas naturales de un inflable.","Colchoneta con la silueta de Argentina y gráfica aplicada. Las Islas Malvinas son una hielera inflable unida con una tira con broche; suma posavasos y válvula de aire.","PVC de 0,8 mm laminado con nylon, con mamparas internas para mantener la forma. Estampado, corte de la tela y unión de las partes.",null]},
+ {"id":"midas","t":"Midas Sport, lancha deportiva","y":2025,"c":"Procesos industriales","k":"Tecnología II","s":"Lancha deportiva pensada para el río Paraná.","g":3,"team":"Augusto Tassi, Valentín Tacconi, Josefina Ruiz, Isabella Porporato, Gabriel Sabella","st":["Navegar el Paraná, con oleaje suave y profundidad limitada.","Elección del proceso productivo adecuado para cada parte de la lancha.",null,"Combina distintos métodos de producción: rotomoldeo y termoformado, con pigmentos y pintura para la terminación.",null]},
+ {"id":"rem","t":"Rediseño de caladora Remington","y":2024,"c":"Producto","k":"Taller de Diseño II","s":"Llevar el lenguaje de la línea de cuidado personal Remington a una caladora.","g":4,"st":["Pasar una herramienta eléctrica al lenguaje de la línea Wet2style de cuidado personal.","Análisis de la línea (innovación, modernidad, eficiencia, elegancia) y alternativas de forma.","Caladora con botón de uso continuo, selector deslizable de velocidad, cable con giro de 360° y matriz circular de ventilación.","Perspectiva, vistas y detalle de componentes.","Trabajo individual."]},
+ {"id":"aritz","t":"Aritz, kit de jardinería","y":2025,"c":"Producto","k":"Taller de Diseño III","s":"Kit de jardinería basado en la hoja del haya.","g":3,"team":"Isabella Porporato, Valentín Tacconi","st":["Un kit pensado como sistema para el hobby de la jardinería.","La hoja del haya (Fagus sylvatica) define la identidad: mangos, texturas y logo.","Un sistema para cavar, remover, cortar, cuidar, pulverizar, marcar, organizar, relajar y transportar, con bolso contenedor.",null,null]},
+ {"id":"chul","t":"Chulengo argentino","y":2024,"c":"Procesos industriales","k":"Tecnología I","s":"Chulengo con parrilla regulable, mesada y leñero.","g":3,"team":"Isabella Porporato, Camila Rodríguez, Josefina Ruiz","st":["Diseñar un chulengo argentino aplicando procesos de chapa, perfiles y fundición.",null,"Mecanismo de tijeras para subir y bajar la parrilla con manivela «Sol de Mayo», tabla de corte y estante de madera, y guardado de leña debajo.","Chapa plegada, perfiles metálicos y piezas de fundición.",null]},
+ {"id":"caja","t":"Caja de herramientas en chapa","y":2024,"c":"Procesos industriales","k":"Tecnología I","s":"Caja para pistola neumática en chapa plegada.","g":4,"st":["Una caja para guardar y transportar una pistola neumática.",null,null,"Chapa plegada: corte láser, plegado y soldadura por puntos.",null],"team":"Isabella Porporato"},
+ {"id":"pata","t":"Patacleta Honda Shadow 600","y":2024,"c":"Modelado 3D","k":"Diseño Asistido por Computadora","s":"Vehículo lúdico infantil inspirado en la Honda Shadow 600.","g":5,"team":"Gabriel Sabella, Valentín Tacconi, Augusto Tassi","st":["Trabajo final de Diseño Asistido por Computadora: diseñar y modelar un vehículo lúdico infantil.","Exploración formal a partir de la Honda Shadow 600.","Asiento y tanque en una pieza atornillada por los laterales; manubrio unido a la horquilla con un stem para regular el ángulo.","Modelado 3D completo con despiece de todas las piezas.",null]},
+ {"id":"mod","t":"Ejercicios de modelado","y":2024,"c":"Modelado 3D","k":"Diseño Asistido por Computadora","s":"Juguete de arrastre y frasco dosificador en SolidWorks.","g":3,"st":[null,null,"Juguete armado con subensambles cuyas patas se mueven al arrastrarlo; rediseño de un frasco para mejorar el agarre y el dosificador.","Modelado y renders en SolidWorks.","Trabajo individual."]},
+ {"id":"tapon","t":"Tapón de tanque Suzuki LT50","y":2024,"c":"Producción y repuestos","k":"Repuesto","s":"Repuesto medido, renderizado e impreso en ABS.","g":3,"st":["Reponer el tapón del tanque de nafta de un cuatriciclo Suzuki LT50.","Medición de la pieza y render.","Tapón nuevo modelado a partir de la pieza original, con SUZUKI y LT50 en relieve.","Impresión 3D en ABS.","Trabajo individual, como encargo para RDI."]}];
+const ROLE='Modelado 3D y desarrollo técnico: búsqueda morfológica, materiales y procesos de fabricación, color y semántica.';
+W.forEach(w=>{if(w.team&&!w.st[4])w.st[4]=ROLE});
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const svg=id=>`<svg viewBox="0 0 100 100" aria-hidden="true">${ic[id]}</svg>`;
+const card=(w,f)=>`<button class="card" type="button" data-id="${w.id}"><div class="ph">${f?`<span class="tag">${esc(w.c)}</span>`:''}${w.g?`<img src="./${w.id}-card.jpg" alt="${esc(w.t)}" loading="lazy">`:svg(w.id)+'<small>Imagen pendiente</small>'}</div><div class="meta"><span>${w.y}</span><span>${esc(w.k)}</span>${w.team?'<span>Grupal</span>':''}</div><h3>${esc(w.t)}</h3><p>${esc(w.s)}</p></button>`;
+const feat=document.getElementById('feat'),grid=document.getElementById('grid'),fl=document.getElementById('filters');
+feat.innerHTML=W.filter(w=>w.feat).map(w=>card(w,1)).join('');
+const RDI_IDS=['buje','tapon'];const FAC=W.filter(w=>!RDI_IDS.includes(w.id));
+const cats=['Todos',...new Set(FAC.map(w=>w.c))];
+let cur='Todos';
+const TAG={buje:'repuestos impresion produccion',horn:'modelado produccion',ronda:'modelado produccion',banq:'mobiliario modelado',patio:'mobiliario modelado',yene:'produccion modelado',malv:'produccion',midas:'produccion modelado',rem:'modelado',aritz:'modelado',chul:'produccion modelado',caja:'produccion',pata:'modelado',mod:'modelado',tapon:'repuestos impresion'};
+const TN={modelado:'modelado 3D',produccion:'producción',repuestos:'repuestos',mobiliario:'mobiliario'};
+let tagF=null;const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.12});
+const reveal=root=>[...root.children].forEach((c,i)=>{if(red){return}c.classList.add('rv');c.style.transitionDelay=(i%3)*80+'ms';rio.observe(c)});
+const draw=()=>{grid.innerHTML=FAC.filter(w=>tagF?(TAG[w.id]||'').split(' ').includes(tagF):(cur==='Todos'||w.c===cur)).map(w=>card(w)).join('');fl.innerHTML=cats.map(c=>`<button type="button" aria-pressed="${c===cur}" data-c="${esc(c)}">${esc(c)}</button>`).join('');reveal(grid);document.getElementById('fbar').hidden=!tagF;if(tagF)document.getElementById('flab').innerHTML='Mostrando trabajos de <b>'+esc(TN[tagF])+'</b>'};
+draw();reveal(feat);
+document.getElementById('rdi-cards').innerHTML=RDI_IDS.map(id=>card(W.find(w=>w.id===id),1)).join('');
+document.getElementById('fac-th').innerHTML=['banq','horn','yene','patio'].map(id=>`<img src="./${id}-card.jpg" alt="">`).join('');
+document.getElementById('fac-d').textContent=FAC.length+' trabajos · mobiliario, producto, procesos industriales y modelado 3D';
+const openAcc=(id,scroll)=>{const d=document.getElementById(id);if(!d)return;d.open=true;if(scroll)setTimeout(()=>d.scrollIntoView({behavior:red?'auto':'smooth',block:'start'}),30)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const d=document.getElementById(id);if(d&&d.tagName==='DETAILS'){e.preventDefault();openAcc(id,true)}});
+if(location.hash&&document.getElementById(location.hash.slice(1))?.tagName==='DETAILS')openAcc(location.hash.slice(1),true);
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;tagF=null;draw()});
+document.getElementById('fall').addEventListener('click',()=>{tagF=null;cur='Todos';draw()});
+
+const dlg=document.getElementById('dlg'),db=document.getElementById('dlg-b'),dk=document.getElementById('dlg-k');
+const lab=['Problema','Proceso','Solución','Fabricación','Mi rol'];
+const open=id=>{const w=W.find(x=>x.id===id);if(!w)return;
+ dk.textContent=`${w.y} · ${w.k}`;
+ db.innerHTML=`<span class="sm" style="color:var(--acc);font-weight:600">${esc(w.c)}</span><h2 id="dlg-t">${esc(w.t)}</h2><p class="lead" style="margin:0">${esc(w.s)}</p>${w.team?`<p class="sm">Trabajo grupal con ${esc(w.team)}.</p>`:''}
+ ${w.g?`<div class="gal"><div class="gtrack" id="gt">${Array.from({length:w.g},(_,i)=>`<figure><img src="./${w.id}-${i+1}.jpg" alt="${esc(w.t)}, imagen ${i+1}"></figure>`).join('')}</div>${w.g>1?`<div class="gnav"><button type="button" data-d="-1" aria-label="Anterior">‹</button><span class="sm">${w.g} imágenes</span><button type="button" data-d="1" aria-label="Siguiente">›</button></div>`:''}</div>`:`<div class="ph">${svg(w.id)}<small>Imágenes pendientes</small></div>`}
+ <div class="steps">${lab.map((l,i)=>w.st[i]?`<div><b>${l}</b><p>${esc(w.st[i])}</p></div>`:'').join('')}</div>
+ ${w.cmp?`<div class="cmp" id="cmp"><div class="a">${esc(w.cmp[0])}</div><div class="b">${esc(w.cmp[1])}</div><span class="h"></span><input type="range" min="0" max="100" value="50" aria-label="Comparar ${esc(w.cmp[0])} y ${esc(w.cmp[1])}"></div><p class="sm">Arrastrá para comparar antes y después.</p>`:''}
+`;
+ const gt=db.querySelector('#gt');db.querySelectorAll('.gnav button').forEach(b=>b.addEventListener('click',()=>gt.scrollBy({left:gt.clientWidth*+b.dataset.d,behavior:'smooth'})));if(gt)gt.addEventListener('keydown',e=>{if(e.key==='ArrowRight')gt.scrollBy({left:gt.clientWidth});if(e.key==='ArrowLeft')gt.scrollBy({left:-gt.clientWidth})});
+ const c=db.querySelector('#cmp');if(c){const r=c.querySelector('input');r.addEventListener('input',()=>c.style.setProperty('--x',r.value+'%'))}
+ if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');db.parentElement.scrollTop=0};
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)});
+document.getElementById('dlg-x').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+const rg=document.getElementById('rgal');document.querySelectorAll('.rnav button').forEach(b=>b.addEventListener('click',()=>rg.scrollBy({left:(+b.dataset.d)*300,behavior:'smooth'})));
+rg.addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(b)open(b.dataset.case)});
+const T=[
+ {y:'2023',p:'Ingreso a la Licenciatura en Diseño Industrial, FAPyD UNR.'},
+ {y:'2024',p:'Taller de Diseño II, Diseño Asistido por Computadora y Tecnología I. Primeros repuestos impresos en 3D.'},
+ {y:'2025',p:'Taller de Diseño III y Tecnología II: rotomoldeo, laminados y equipamiento urbano.'},
+ {y:'2026',p:'Taller de Especialización I. Encargo industrial para Reina Batata. Marca propia RDI.',now:1},
+ {y:'2027',p:'Egreso estimado.'}
+];
+document.getElementById('tl').innerHTML=T.map(t=>`<div class="${t.now?'now':''}"><b>${t.y}</b><p>${esc(t.p)}</p></div>`).join('');
+
+const msg=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,1800)};
+document.getElementById('li').addEventListener('click',e=>msg(e.currentTarget,'Falta el link'));
+
+// hero: floating cards
+const HP=['buje','horn','ronda','banq','yene','malv','patio','chul','aritz','midas','rem','tapon'].map(id=>W.find(w=>w.id===id)).filter(Boolean);
+const POS=[[4,8,1.0],[18,62,.6],[8,40,.35],[78,6,.8],[86,44,.5],[72,66,.95],[30,4,.3],[60,80,.4],[90,78,.7],[2,72,.8],[46,86,.25],[47,-7,.45]];
+const cardsEl=document.getElementById('cards');
+cardsEl.innerHTML=HP.map((w,i)=>{const [x,y,z]=POS[i];const sz=Math.round(110+z*90);return `<button type="button" class="fc" data-id="${w.id}" data-z="${z}" style="left:${x}%;top:${y}%;--w:${sz}px;--d:${-i*0.6}s;filter:blur(${((1-z)*1.2).toFixed(2)}px)" aria-label="${esc(w.t)}"><img src="./${w.id}-card.jpg" alt=""><span class="lb">${esc(w.t)}</span></button>`}).join('');
+const fcs=[...cardsEl.children];let mx=0,my=0,tx=0,ty=0;const heroEl=document.getElementById('hero');
+heroEl.addEventListener('pointermove',e=>{const r=heroEl.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;mx=Math.max(-.5,Math.min(.5,e.gamma/60));my=Math.max(-.5,Math.min(.5,(e.beta-40)/60))});
+const hloop=()=>{tx+=(mx-tx)*.06;ty+=(my-ty)*.06;fcs.forEach(c=>{const z=+c.dataset.z;c.style.transform=`translate3d(${-tx*90*z}px,${-ty*70*z}px,0) rotateY(${tx*14*z}deg) rotateX(${-ty*10*z}deg)`});requestAnimationFrame(hloop)};
+if(!red)hloop();
+cardsEl.addEventListener('click',e=>{const b=e.target.closest('.fc');if(b)open(b.dataset.id)});
+const words=['fabricarse.','durar.','usarse.','producirse.'];const tyEl=document.getElementById('typed');let wi=0,ci=words[0].length,del=true;
+const tick=()=>{const w=words[wi];if(!del){ci++;tyEl.textContent=w.slice(0,ci);if(ci===w.length){del=true;return setTimeout(tick,1800)}}else{ci--;tyEl.textContent=w.slice(0,ci);if(ci===0){del=false;wi=(wi+1)%words.length}}setTimeout(tick,del?45:90)};
+if(!red)setTimeout(tick,2200);
+const tagBtns=[...document.querySelectorAll('#tags button')];tagBtns.forEach((t,i)=>setTimeout(()=>t.classList.add('on'),red?0:700+i*300));
+document.getElementById('tags').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
+ if(t==='impresion'||t==='repuestos'){openAcc('rdi',true);return}
+ tagF=t;cur='Todos';draw();openAcc('fac',true)});
+// word-by-word reveal
+const bq=document.getElementById('bigq');
+if(bq&&!red){bq.innerHTML=bq.textContent.split(' ').map(w=>`<span class="w">${esc(w)}</span>`).join(' ');const bws=[...bq.querySelectorAll('.w')];
+ const bs=()=>{const r=bq.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.9-r.top)/(innerHeight*.5)));const n=Math.round(p*bws.length);bws.forEach((w,i)=>w.classList.toggle('on',i<n))};addEventListener('scroll',bs,{passive:true});bs()}
+// 3D viewer RONDA
+const st=document.getElementById('stage'),badge=document.getElementById('badge');
+document.getElementById('b-case').addEventListener('click',()=>open('ronda'));
+const start3d=()=>{if(!(window.THREE&&THREE.GLTFLoader&&THREE.OrbitControls)){document.getElementById('load').textContent='No se pudo cargar el visor 3D.';return}
+ const R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;st.appendChild(R.domElement);
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.01,100);
+ S.add(new THREE.HemisphereLight(0xffffff,0x777777,.85));const d1=new THREE.DirectionalLight(0xffffff,1);d1.position.set(3,5,4);S.add(d1);const d2=new THREE.DirectionalLight(0xffffff,.4);d2.position.set(-4,2,-3);S.add(d2);
+ const O=new THREE.OrbitControls(C,R.domElement);O.enableDamping=true;O.autoRotate=!red;O.autoRotateSpeed=1.4;O.enablePan=false;
+ let parts=[],home=null,sz=3;const mat=new THREE.MeshStandardMaterial({color:0x3a3a3c,metalness:.7,roughness:.45,side:THREE.DoubleSide});
+ fetch('ronda.json').then(r=>r.json()).then(j=>{const bin=atob(j.glb),u=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
+  new THREE.GLTFLoader().parse(u.buffer,'',g=>{const root=g.scene;root.traverse(o=>{if(o.isMesh){o.material=mat;o.geometry.computeVertexNormals()}});S.add(root);
+   const b=new THREE.Box3().setFromObject(root);sz=b.getSize(new THREE.Vector3()).length();const c=b.getCenter(new THREE.Vector3());root.position.sub(c);
+   home=new THREE.Vector3(sz*1.05,sz*.7,sz*1.35);C.position.copy(home);C.near=sz/100;C.far=sz*20;C.updateProjectionMatrix();O.minDistance=sz*.4;O.maxDistance=sz*3;O.update();
+   const ctr=new THREE.Box3().setFromObject(root).getCenter(new THREE.Vector3());
+   root.children.forEach(ch=>{const cc=new THREE.Box3().setFromObject(ch).getCenter(new THREE.Vector3());const d=cc.sub(ctr);d.y+=0.2*d.length();parts.push({o:ch,base:ch.position.clone(),dir:d.normalize()})});
+   document.getElementById('load').remove()},()=>badge.textContent='No se pudo cargar el modelo')}).catch(()=>badge.textContent='No se pudo cargar el modelo');
+ const ex=document.getElementById('ex');ex.addEventListener('input',()=>{const e=ex.value/100;parts.forEach(p=>p.o.position.copy(p.base).addScaledVector(p.dir,e*sz*.32))});
+ const size=()=>{const w=st.clientWidth,h=st.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};const ro3=new ResizeObserver(size);ro3.observe(st);size();
+ const dr=()=>{O.update();R.render(S,C);requestAnimationFrame(dr)};dr();
+ const tog=(id,f)=>{const b=document.getElementById(id);b.addEventListener('click',()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);f(v)})};
+ tog('b-rot',v=>O.autoRotate=v);tog('b-wire',v=>mat.wireframe=v);
+ document.getElementById('b-reset').addEventListener('click',()=>{if(home){C.position.copy(home);O.target.set(0,0,0);O.update()}})};
+const lib=src=>new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=src;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+let started3d=false;const go3d=()=>{if(started3d)return;started3d=true;lib('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js').then(()=>Promise.all([lib('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js'),lib('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js')])).then(start3d).catch(()=>{document.getElementById('load').textContent='No se pudo cargar el visor 3D.'})};
+const io3=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io3.disconnect();go3d()}},{rootMargin:'400px'});io3.observe(st);
+}
+</script>
+</body>
+</html>
